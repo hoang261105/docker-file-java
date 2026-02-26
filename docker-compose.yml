@@ -16,10 +16,10 @@ services:
       retries: 5
 
   backend-app:
-    build: .
+    image: hoang261105/k23-api-springboot:v1
     container_name: lms-app-container
     ports:
-      - "8888:8888"
+      - "8888:8889"
     depends_on:
       database:
         condition: service_healthy
@@ -27,3 +27,4 @@ services:
       - DB_HOST=database
       - SPRING_DATASOURCE_USERNAME=hoang
       - SPRING_DATASOURCE_PASSWORD=123456
+    restart: always
